@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface StockRepository extends JpaRepository<Stock, Long> {
+public interface StockDao extends JpaRepository<Stock, Long> {
 
     List<Stock> findByMagasin(String magasin);
 

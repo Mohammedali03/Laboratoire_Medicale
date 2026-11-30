@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "stocks")
 public class Stock {
 
     @Id
@@ -15,16 +14,11 @@ public class Stock {
 
     private String magasin;
 
-    @Column(precision = 19, scale = 4)
     private BigDecimal quantity;
 
-    public Stock() {}
 
-    public Stock(String produit, String magasin, BigDecimal quantity) {
-        this.produit = produit;
-        this.magasin = magasin;
-        this.quantity = quantity;
-    }
+
+
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
