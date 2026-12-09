@@ -1,9 +1,8 @@
 
-package com.example.laboratoire_medicale.services;
+package com.example.laboratoire_medicale.services.facade;
 
 import com.example.laboratoire_medicale.entities.Stock;
 import java.util.List;
-import java.util.Optional;
 
 public interface StockService {
 
@@ -11,7 +10,7 @@ public interface StockService {
 
     int update(Long id, Stock stock);
 
-    Optional<Stock> findById(Long id);
+    Stock findById(Long id);
 
     List<Stock> findAll();
 

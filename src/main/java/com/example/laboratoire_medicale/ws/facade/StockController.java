@@ -1,17 +1,16 @@
 
-package com.example.laboratoire_medicale.web;
+package com.example.laboratoire_medicale.ws.facade;
 
 import com.example.laboratoire_medicale.entities.Stock;
-import com.example.laboratoire_medicale.services.StockService;
+import com.example.laboratoire_medicale.services.facade.StockService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/stocks")
-public class StockRestController {
+public class StockController {
 
     @Autowired
     private StockService stockService;
@@ -22,7 +21,7 @@ public class StockRestController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Stock> getById(@PathVariable Long id) {
+    public Stock getById(@PathVariable Long id) {
         return stockService.findById(id);
     }
 

@@ -1,44 +1,54 @@
 
-package com.example.laboratoire_medicale.services;
+package com.example.laboratoire_medicale.services.impl;
 
 import com.example.laboratoire_medicale.dao.StockDao;
+import com.example.laboratoire_medicale.entities.Produit;
 import com.example.laboratoire_medicale.entities.Stock;
+import com.example.laboratoire_medicale.services.facade.ProduitService;
+import com.example.laboratoire_medicale.services.facade.StockService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional
 public class StockServiceImpl implements StockService {
 
     @Autowired
-    private StockDao stockDao;
+    private StockDao dao;
+    @Autowired
+    private ProduitService produitService;
 
     @Override
-    public int save(Stock stock) {
-        if (stock == null) {
-            return -1;
-        } else {
-            stockDao.save(stock);
-            return 1;
-        }
-    }
 
+    public int save(Stock stock) {
+        if (dao.findByRef(stock.getRef()) != null)
+            return -1;
+        else {
+            Produit produit = produitService.findByCode(stock.getProduit().getCode());
+            stock.setProduit(produit);
+            if (produit == null) return -2;
+            else {
+                dao.save(stock);
+                return 1;
+            }
+        }
+
+    }
     @Override
     public int update(Long id, Stock stock) {
         if (stock == null || id == null) {
             return -1;
-        } else if (stockDao.existsById(id)) {
-            Stock loaded = stockDao.findById(id).get();
+        } else if (dao.existsById(id)) {
+            Stock loaded = dao.findById(id).get();
 
             loaded.setProduit(stock.getProduit());
             loaded.setMagasin(stock.getMagasin());
             loaded.setQuantity(stock.getQuantity());
 
-            stockDao.save(loaded);
+            dao.save(loaded);
             return 1;
         } else {
             return -1;
@@ -46,17 +56,14 @@ public class StockServiceImpl implements StockService {
     }
 
     @Override
-    public Optional<Stock> findById(Long id) {
-        if (id == null) {
-            return Optional.empty();
-        } else {
-            return stockDao.findById(id);
-        }
+    public Stock findById(Long id) {
+        return dao.findById(id).orElse(null);
+
     }
 
     @Override
     public List<Stock> findAll() {
-        return stockDao.findAll();
+        return dao.findAll();
     }
 
     @Override
@@ -64,7 +71,7 @@ public class StockServiceImpl implements StockService {
         if (magasin == null) {
             return List.of();
         } else {
-            return stockDao.findByMagasin(magasin);
+            return dao.findByMagasin(magasin);
         }
     }
 
@@ -73,7 +80,7 @@ public class StockServiceImpl implements StockService {
         if (produit == null) {
             return List.of();
         } else {
-            return stockDao.findByProduit(produit);
+            return dao.findByProduit(produit);
         }
     }
 
@@ -82,7 +89,7 @@ public class StockServiceImpl implements StockService {
         if (magasin == null || produit == null) {
             return List.of();
         } else {
-            return stockDao.findByMagasinAndProduit(magasin, produit);
+            return dao.findByMagasinAndProduit(magasin, produit);
         }
     }
 
@@ -90,8 +97,8 @@ public class StockServiceImpl implements StockService {
     public int deleteById(Long id) {
         if (id == null) {
             return -1;
-        } else if (stockDao.existsById(id)) {
-            stockDao.deleteById(id);
+        } else if (dao.existsById(id)) {
+            dao.deleteById(id);
             return 1;
         } else {
             return -1;

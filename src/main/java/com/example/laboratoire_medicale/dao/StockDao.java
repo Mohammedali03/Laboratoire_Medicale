@@ -13,5 +13,7 @@ public interface StockDao extends JpaRepository<Stock, Long> {
 
     List<Stock> findByProduit(String produit);
 
+    Stock findByRef(String ref);
+
     List<Stock> findByMagasinAndProduit(String magasin, String produit);
 }
